@@ -1,0 +1,1911 @@
+{
+  "componentPlacementId": "0abbf9be-b91a-4fb1-b58b-1214ff7a1467",
+  "componentId": "c22baaaf-4037-42e9-af07-3c6f174ca546",
+  "version": 7,
+  "name": "NICU SOAP",
+  "purpose": "Aggregate stay-level and day-level NICU extraction into a final structured output with reviewer-safe status and extraction-completeness decision.",
+  "isGlobal": false,
+  "forkedFromComponentId": null,
+  "inputSchema": {
+    "type": "object",
+    "$defs": {
+      "LosType": {
+        "enum": [
+          "IR",
+          "ER"
+        ],
+        "type": "string",
+        "title": "LosType",
+        "description": "Type of length of stay for medical review"
+      },
+      "ClientId": {
+        "enum": [
+          "HS",
+          "CRx",
+          "MBM",
+          "GnA-VAM",
+          "GnA-NG"
+        ],
+        "type": "string",
+        "title": "ClientId"
+      },
+      "Document": {
+        "type": "object",
+        "title": "Document",
+        "required": [
+          "dcn"
+        ],
+        "properties": {
+          "dcn": {
+            "type": "string",
+            "title": "Dcn"
+          },
+          "losType": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/LosType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "newDocument": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newdocument",
+            "default": null
+          },
+          "requestNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requestnumber",
+            "default": null
+          }
+        },
+        "description": "Medical document identified by Document Control Number",
+        "additionalProperties": false
+      },
+      "MmsSystem": {
+        "enum": [
+          "ACMP",
+          "ACMPGBD"
+        ],
+        "type": "string",
+        "title": "MmsSystem"
+      },
+      "MemberData": {
+        "type": "object",
+        "title": "MemberData",
+        "required": [
+          "memberGender",
+          "memberDob",
+          "memberHCID",
+          "memberFirstName",
+          "memberLastName"
+        ],
+        "properties": {
+          "memberDob": {
+            "type": "string",
+            "title": "Memberdob"
+          },
+          "memberZip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memberzip",
+            "default": null
+          },
+          "medicaidId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Medicaidid",
+            "default": null
+          },
+          "medicareId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Medicareid",
+            "default": null
+          },
+          "memberCity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Membercity",
+            "default": null
+          },
+          "memberHCID": {
+            "type": "string",
+            "title": "Memberhcid"
+          },
+          "memberPhone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memberphone",
+            "default": null
+          },
+          "memberState": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memberstate",
+            "default": null
+          },
+          "pcpLastName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pcplastname",
+            "default": null
+          },
+          "memberGender": {
+            "type": "string",
+            "title": "Membergender"
+          },
+          "pcpFirstName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pcpfirstname",
+            "default": null
+          },
+          "subscriberId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subscriberid",
+            "default": null
+          },
+          "planStateSold": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planstatesold",
+            "default": null
+          },
+          "memberLastName": {
+            "type": "string",
+            "title": "Memberlastname"
+          },
+          "memberFirstName": {
+            "type": "string",
+            "title": "Memberfirstname"
+          },
+          "memberAddressLine1": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memberaddressline1",
+            "default": null
+          },
+          "memberAddressLine2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memberaddressline2",
+            "default": null
+          },
+          "memberMiddleInitial": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Membermiddleinitial",
+            "default": null
+          },
+          "healthcardIdentifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Healthcardidentifier",
+            "default": null
+          },
+          "memberGlobalIdentifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memberglobalidentifier",
+            "default": null
+          }
+        },
+        "description": "Patient demographic and identification information (PHI). It should ALWAYS comes in tokenized, otherwise we will get an error (e.g. CloudProtect 400)",
+        "additionalProperties": false
+      },
+      "ServiceDate": {
+        "type": "object",
+        "title": "ServiceDate",
+        "required": [
+          "fromDate",
+          "toDate"
+        ],
+        "properties": {
+          "toDate": {
+            "type": "string",
+            "title": "Todate",
+            "format": "date-time"
+          },
+          "fromDate": {
+            "type": "string",
+            "title": "Fromdate",
+            "format": "date-time"
+          }
+        },
+        "description": "Date range for services or length of stay",
+        "additionalProperties": false
+      },
+      "RequestedLos": {
+        "type": "object",
+        "title": "RequestedLos",
+        "required": [
+          "losType",
+          "losDate",
+          "levelofCare",
+          "lengthOfStayQuantity",
+          "sequenceNumber",
+          "policyId"
+        ],
+        "properties": {
+          "losDate": {
+            "$ref": "#/$defs/ServiceDate"
+          },
+          "losType": {
+            "type": "string",
+            "title": "Lostype"
+          },
+          "policyId": {
+            "type": "string",
+            "title": "Policyid"
+          },
+          "levelofCare": {
+            "type": "string",
+            "title": "Levelofcare"
+          },
+          "policyEffDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyeffdate",
+            "default": null
+          },
+          "policyVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyversion",
+            "default": null
+          },
+          "requestNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requestnumber",
+            "default": null
+          },
+          "policyVersions": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PolicyVersions"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyversions",
+            "default": null
+          },
+          "sequenceNumber": {
+            "type": "string",
+            "title": "Sequencenumber"
+          },
+          "dailyDecisionFlag": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dailydecisionflag",
+            "default": null
+          },
+          "bedLevelReviewFlag": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bedlevelreviewflag",
+            "default": null
+          },
+          "dailyPreprocessFlag": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dailypreprocessflag",
+            "default": null
+          },
+          "lengthOfStayQuantity": {
+            "type": "string",
+            "title": "Lengthofstayquantity"
+          },
+          "previousLengthOfStayDecisions": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PreviousLengthOfStayDecision"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previouslengthofstaydecisions",
+            "default": null
+          }
+        },
+        "description": "Requested length of stay for inpatient authorization.\n\n**Validation Rules:**\n- When dailyPreprocessFlag is true, losType must be either \"IR\" or \"ER\"",
+        "additionalProperties": false
+      },
+      "LineOfBusiness": {
+        "enum": [
+          "Commercial",
+          "Medicare",
+          "Medicaid",
+          "COM",
+          "MCR",
+          "MCD"
+        ],
+        "type": "string",
+        "title": "LineOfBusiness"
+      },
+      "PolicyVersions": {
+        "type": "object",
+        "title": "PolicyVersions",
+        "required": [
+          "policyId",
+          "policyVersion",
+          "policyEffDate"
+        ],
+        "properties": {
+          "policyId": {
+            "type": "string",
+            "title": "Policyid"
+          },
+          "policyEffDate": {
+            "type": "string",
+            "title": "Policyeffdate"
+          },
+          "policyVersion": {
+            "type": "string",
+            "title": "Policyversion"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HsRequestedCode": {
+        "type": "object",
+        "title": "HsRequestedCode",
+        "required": [
+          "procedureCode",
+          "policyId",
+          "serviceDate",
+          "procedureCodeSequence"
+        ],
+        "properties": {
+          "policyId": {
+            "type": "string",
+            "title": "Policyid"
+          },
+          "serviceDate": {
+            "$ref": "#/$defs/ServiceDate"
+          },
+          "policyEffDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyeffdate",
+            "default": null
+          },
+          "policyVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyversion",
+            "default": null
+          },
+          "procedureCode": {
+            "type": "string",
+            "title": "Procedurecode"
+          },
+          "policyVersions": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PolicyVersions"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyversions",
+            "default": null
+          },
+          "precheckVersion": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PrecheckVersion"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "ignorePrecheckFailure": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ignoreprecheckfailure",
+            "default": null
+          },
+          "procedureCodeSequence": {
+            "type": "string",
+            "title": "Procedurecodesequence"
+          }
+        },
+        "description": "Health Services requested procedure code",
+        "additionalProperties": false
+      },
+      "PrecheckVersion": {
+        "enum": [
+          "HS",
+          "BH"
+        ],
+        "type": "string",
+        "title": "PrecheckVersion",
+        "description": "Version of precheck to run for HIPAA validation"
+      },
+      "CrxRequestedCode": {
+        "type": "object",
+        "title": "CrxRequestedCode",
+        "required": [
+          "gpi",
+          "criteriaSummary",
+          "serviceDate"
+        ],
+        "properties": {
+          "gpi": {
+            "type": "string",
+            "title": "Gpi"
+          },
+          "serviceDate": {
+            "$ref": "#/$defs/ServiceDate"
+          },
+          "policyEffDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyeffdate",
+            "default": null
+          },
+          "policyVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyversion",
+            "default": null
+          },
+          "policyVersions": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PolicyVersions"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyversions",
+            "default": null
+          },
+          "criteriaSummary": {
+            "type": "string",
+            "title": "Criteriasummary"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HsDiagnosisCodes": {
+        "type": "object",
+        "title": "HsDiagnosisCodes",
+        "required": [
+          "diagnosisCode",
+          "diagnosisQualifier"
+        ],
+        "properties": {
+          "diagnosisCode": {
+            "type": "string",
+            "title": "Diagnosiscode"
+          },
+          "manualOverride": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manualoverride",
+            "default": null
+          },
+          "diagnosisQualifier": {
+            "type": "string",
+            "title": "Diagnosisqualifier"
+          }
+        },
+        "description": "Health Services diagnosis code",
+        "additionalProperties": false
+      },
+      "MbmRequestedCode": {
+        "type": "object",
+        "title": "MbmRequestedCode",
+        "required": [
+          "procedureCode",
+          "diagnosisCode",
+          "laterality",
+          "bodyPart",
+          "policyId",
+          "serviceDate"
+        ],
+        "properties": {
+          "bodyPart": {
+            "type": "string",
+            "title": "Bodypart"
+          },
+          "policyId": {
+            "type": "string",
+            "title": "Policyid"
+          },
+          "laterality": {
+            "type": "string",
+            "title": "Laterality"
+          },
+          "serviceDate": {
+            "$ref": "#/$defs/ServiceDate"
+          },
+          "diagnosisCode": {
+            "type": "string",
+            "title": "Diagnosiscode"
+          },
+          "policyEffDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyeffdate",
+            "default": null
+          },
+          "policyVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyversion",
+            "default": null
+          },
+          "procedureCode": {
+            "type": "string",
+            "title": "Procedurecode"
+          },
+          "policyVersions": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PolicyVersions"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyversions",
+            "default": null
+          }
+        },
+        "additionalProperties": false
+      },
+      "LengthOfStayDecision": {
+        "type": "object",
+        "title": "LengthOfStayDecision",
+        "required": [
+          "lengthOfStayQuantity",
+          "decision"
+        ],
+        "properties": {
+          "decision": {
+            "$ref": "#/$defs/LengthOfStayDecisionOutcome"
+          },
+          "policyIdGP": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyidgp",
+            "default": null
+          },
+          "policyIdACMP": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policyidacmp",
+            "default": null
+          },
+          "lengthOfStayQuantity": {
+            "type": "integer",
+            "title": "Lengthofstayquantity"
+          }
+        },
+        "description": "Decision details for a length of stay evaluation as revised by a nurse or doctor. This is our gold/source of truth.",
+        "additionalProperties": false
+      },
+      "LengthOfStayDecisionOutcome": {
+        "enum": [
+          "APPROVED",
+          "DENIED"
+        ],
+        "type": "string",
+        "title": "LengthOfStayDecisionOutcome",
+        "description": "Decision made by a nurse or doctor for this length of stay evaluation"
+      },
+      "PreviousLengthOfStayDecision": {
+        "type": "object",
+        "title": "PreviousLengthOfStayDecision",
+        "required": [
+          "losType",
+          "losDate",
+          "levelofCare",
+          "lengthOfStayQuantity",
+          "sequenceNumber",
+          "dailyPreprocessFlag",
+          "dailyDecisionFlag",
+          "bedLevelReviewFlag",
+          "policyId",
+          "lengthOfStayDecision",
+          "policyVersions",
+          "ICDResponseCode",
+          "daySOAPNotes",
+          "losSOAPNote"
+        ],
+        "properties": {
+          "losDate": {
+            "$ref": "#/$defs/ServiceDate"
+          },
+          "losType": {
+            "$ref": "#/$defs/LosType"
+          },
+          "policyId": {
+            "type": "string",
+            "title": "Policyid"
+          },
+          "levelofCare": {
+            "type": "string",
+            "title": "Levelofcare"
+          },
+          "losSOAPNote": {
+            "type": "string",
+            "title": "Lossoapnote"
+          },
+          "daySOAPNotes": {
+            "type": "string",
+            "title": "Daysoapnotes"
+          },
+          "requestNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requestnumber",
+            "default": null
+          },
+          "policyVersions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/PolicyVersions"
+            },
+            "title": "Policyversions"
+          },
+          "sequenceNumber": {
+            "type": "string",
+            "title": "Sequencenumber"
+          },
+          "ICDResponseCode": {
+            "type": "integer",
+            "title": "Icdresponsecode"
+          },
+          "dailyDecisionFlag": {
+            "type": "boolean",
+            "title": "Dailydecisionflag"
+          },
+          "bedLevelReviewFlag": {
+            "type": "boolean",
+            "title": "Bedlevelreviewflag"
+          },
+          "dailyPreprocessFlag": {
+            "type": "boolean",
+            "title": "Dailypreprocessflag"
+          },
+          "lengthOfStayDecision": {
+            "$ref": "#/$defs/LengthOfStayDecision"
+          },
+          "lengthOfStayQuantity": {
+            "type": "string",
+            "title": "Lengthofstayquantity"
+          }
+        },
+        "description": "Previous length of stay requests and decisions with complete clinical documentation.\nContains all the details of a previous LOS evaluation including decision outcome and SOAP notes in case we need to run any requests again.",
+        "additionalProperties": false
+      }
+    },
+    "title": "GenerateRecommendationRequest",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "required": [
+      "authId",
+      "runSequence",
+      "receivedDate",
+      "clientId",
+      "documents"
+    ],
+    "properties": {
+      "authId": {
+        "type": "string",
+        "title": "Authid"
+      },
+      "clientId": {
+        "$ref": "#/$defs/ClientId"
+      },
+      "noteType": {
+        "type": "string",
+        "const": "NICU"
+      },
+      "documents": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/Document"
+        },
+        "title": "Documents"
+      },
+      "mmsSystem": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/MmsSystem"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "memberData": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/MemberData"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "productType": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Producttype",
+        "default": null
+      },
+      "runSequence": {
+        "type": "integer",
+        "title": "Runsequence"
+      },
+      "isAnthemCase": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Isanthemcase",
+        "default": null
+      },
+      "receivedDate": {
+        "type": "string",
+        "title": "Receiveddate",
+        "format": "date-time"
+      },
+      "requestedLOS": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/RequestedLos"
+            }
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Requestedlos",
+        "default": null
+      },
+      "isAppealsCase": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Isappealscase",
+        "default": null
+      },
+      "routineInputs": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Routineinputs",
+        "default": null
+      },
+      "runExtraction": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Runextraction",
+        "default": null
+      },
+      "lineOfBusiness": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LineOfBusiness"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "requestedCodes": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/HsRequestedCode"
+                },
+                {
+                  "$ref": "#/$defs/MbmRequestedCode"
+                },
+                {
+                  "$ref": "#/$defs/CrxRequestedCode"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Requestedcodes",
+        "default": null
+      },
+      "dateOfAdmission": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Dateofadmission",
+        "default": null
+      },
+      "hsDiagnosisCodes": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/HsDiagnosisCodes"
+            }
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Hsdiagnosiscodes",
+        "default": null
+      },
+      "requestedPrechecks": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/HsRequestedCode"
+            }
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Requestedprechecks",
+        "default": null
+      }
+    },
+    "description": "Request to generate a prior authorization recommendation.\nMust include either requestedCodes or requestedLOS or requestedPrechecks.\n\nExamples\n--------\nimport datetime\n\nfrom distyl.api.resources.domain import (\n    ClientId,\n    Document,\n    HsDiagnosisCodes,\n    HsRequestedCode,\n    LineOfBusiness,\n    MemberData,\n    MmsSystem,\n    ServiceDate,\n)\nfrom distyl.api.resources.executor import GenerateRecommendationRequest\n\nGenerateRecommendationRequest(\n    auth_id=\"UM12345678\",\n    run_sequence=1,\n    received_date=datetime.datetime.fromisoformat(\n        \"2024-10-09 10:00:00+00:00\",\n    ),\n    client_id=ClientId.HS,\n    is_anthem_case=True,\n    line_of_business=LineOfBusiness.COMMERCIAL,\n    mms_system=MmsSystem.ACMP,\n    documents=[\n        Document(\n            dcn=\"0002\",\n        )\n    ],\n    member_data=MemberData(\n        member_hcid=\"12345\",\n        member_dob=\"2009-01-01\",\n        member_gender=\"W\",\n        member_first_name=\"RW1tYQ==\",\n        member_last_name=\"amluZw==\",\n    ),\n    requested_codes=[\n        HsRequestedCode(\n            procedure_code=\"CPT-001\",\n            procedure_code_sequence=\"1\",\n            policy_id=\"TEST_MARIE_NEW_15\",\n            service_date=ServiceDate(\n                from_date=datetime.datetime.fromisoformat(\n                    \"2024-10-09 00:00:00+00:00\",\n                ),\n                to_date=datetime.datetime.fromisoformat(\n                    \"2024-11-09 00:00:00+00:00\",\n                ),\n            ),\n        )\n    ],\n    hs_diagnosis_codes=[\n        HsDiagnosisCodes(\n            diagnosis_code=\"I48.0\",\n            diagnosis_qualifier=\"ICD10\",\n        )\n    ],\n)",
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "required": [
+      "dates",
+      "status",
+      "stay_soap_note"
+    ],
+    "properties": {
+      "dates": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "additionalProperties": {
+          "type": "object",
+          "required": [
+            "anchors",
+            "uncertain",
+            "day_soap_note",
+            "classification",
+            "classification_reasoning",
+            "highest_bed_level_requested",
+            "sufficient_clinical_evidence",
+            "evidence_sufficiency_reasoning",
+            "highest_bed_level_requested_reasoning"
+          ],
+          "properties": {
+            "anchors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "uncertain": {
+              "type": "boolean"
+            },
+            "day_soap_note": {
+              "type": "string"
+            },
+            "classification": {
+              "type": "string"
+            },
+            "classification_reasoning": {
+              "type": "string"
+            },
+            "highest_bed_level_requested": {
+              "type": "string"
+            },
+            "sufficient_clinical_evidence": {
+              "type": "boolean"
+            },
+            "evidence_sufficiency_reasoning": {
+              "type": "string"
+            },
+            "highest_bed_level_requested_reasoning": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "status": {
+        "enum": [
+          "MET",
+          "NOT_MET",
+          "MISSING_INFORMATION"
+        ],
+        "type": "string"
+      },
+      "stay_soap_note": {
+        "type": "object",
+        "required": [
+          "consultants",
+          "birth_history",
+          "social_updates",
+          "active_diagnoses",
+          "maternal_history",
+          "discharge_planning",
+          "current_clinical_status",
+          "physician_assessment_plan"
+        ],
+        "properties": {
+          "consultants": {
+            "type": "string"
+          },
+          "birth_history": {
+            "type": "object",
+            "required": [
+              "apgar_scores",
+              "presentation",
+              "date_of_birth",
+              "delivery_type",
+              "birth_weight_g",
+              "gestational_age",
+              "perinatal_history"
+            ],
+            "properties": {
+              "apgar_scores": {
+                "type": "string"
+              },
+              "presentation": {
+                "type": "string"
+              },
+              "date_of_birth": {
+                "type": "string"
+              },
+              "delivery_type": {
+                "type": "string"
+              },
+              "birth_weight_g": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "gestational_age": {
+                "type": "string"
+              },
+              "perinatal_history": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "social_updates": {
+            "type": "string"
+          },
+          "active_diagnoses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maternal_history": {
+            "type": "string"
+          },
+          "discharge_planning": {
+            "type": "string"
+          },
+          "current_clinical_status": {
+            "type": "array",
+            "items": false,
+            "maxItems": 8,
+            "minItems": 8,
+            "prefixItems": [
+              {
+                "type": "object",
+                "required": [
+                  "respiratory_status"
+                ],
+                "properties": {
+                  "respiratory_status": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "cardiovascular_status"
+                ],
+                "properties": {
+                  "cardiovascular_status": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "nutrition_fluids_status"
+                ],
+                "properties": {
+                  "nutrition_fluids_status": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "thermoregulation_status"
+                ],
+                "properties": {
+                  "thermoregulation_status": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "infection_medication_status"
+                ],
+                "properties": {
+                  "infection_medication_status": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "neurologic_status"
+                ],
+                "properties": {
+                  "neurologic_status": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "surgical_status"
+                ],
+                "properties": {
+                  "surgical_status": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "rop_status"
+                ],
+                "properties": {
+                  "rop_status": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "physician_assessment_plan": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "runtimeConfig": {
+    "kind": "sequence",
+    "config": {}
+  },
+  "showOnFeedbackPage": true,
+  "realization": "inline",
+  "isReference": false,
+  "inputBindings": [
+    {
+      "targetName": "combined_documents",
+      "sourceKind": "host_binding",
+      "hostBindingPath": "combined_documents",
+      "componentPlacementId": null,
+      "componentOutputName": null,
+      "staticValue": null
+    },
+    {
+      "targetName": "tool_results",
+      "sourceKind": "host_binding",
+      "hostBindingPath": "tool_results",
+      "componentPlacementId": null,
+      "componentOutputName": null,
+      "staticValue": null
+    },
+    {
+      "targetName": "parser_results",
+      "sourceKind": "host_binding",
+      "hostBindingPath": "parser_results",
+      "componentPlacementId": null,
+      "componentOutputName": null,
+      "staticValue": null
+    },
+    {
+      "targetName": "routine_inputs",
+      "sourceKind": "host_binding",
+      "hostBindingPath": "routine_inputs",
+      "componentPlacementId": null,
+      "componentOutputName": null,
+      "staticValue": null
+    },
+    {
+      "targetName": "previous_soap_notes",
+      "sourceKind": "host_binding",
+      "hostBindingPath": "previous_soap_notes",
+      "componentPlacementId": null,
+      "componentOutputName": null,
+      "staticValue": null
+    },
+    {
+      "targetName": "payload",
+      "sourceKind": "host_binding",
+      "hostBindingPath": "payload",
+      "componentPlacementId": null,
+      "componentOutputName": null,
+      "staticValue": null
+    },
+    {
+      "targetName": "metadata",
+      "sourceKind": "host_binding",
+      "hostBindingPath": "metadata",
+      "componentPlacementId": null,
+      "componentOutputName": null,
+      "staticValue": null
+    }
+  ],
+  "outputCriteriaLinks": null,
+  "children": [
+    {
+      "componentPlacementId": "96803d86-4733-466b-a800-755777e07f47",
+      "componentId": "ccff7189-80f7-4a01-8ee7-9f076504e76e",
+      "version": 7,
+      "name": "NICU Stay Summary",
+      "purpose": "Extract whole-stay NICU summary fields, including birth history, maternal history, diagnoses, physician plan, consultants, discharge planning, social updates, and current_clinical_status across the stay.",
+      "isGlobal": false,
+      "forkedFromComponentId": null,
+      "inputSchema": null,
+      "outputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "status",
+          "stay_soap_note"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "MET",
+              "NOT_MET",
+              "MISSING_INFORMATION"
+            ],
+            "type": "string"
+          },
+          "stay_soap_note": {
+            "type": "object",
+            "required": [
+              "consultants",
+              "birth_history",
+              "social_updates",
+              "active_diagnoses",
+              "maternal_history",
+              "discharge_planning",
+              "current_clinical_status",
+              "physician_assessment_plan"
+            ],
+            "properties": {
+              "consultants": {
+                "type": "string"
+              },
+              "birth_history": {
+                "type": "object",
+                "required": [
+                  "apgar_scores",
+                  "presentation",
+                  "date_of_birth",
+                  "delivery_type",
+                  "birth_weight_g",
+                  "gestational_age",
+                  "perinatal_history"
+                ],
+                "properties": {
+                  "apgar_scores": {
+                    "type": "string"
+                  },
+                  "presentation": {
+                    "type": "string"
+                  },
+                  "date_of_birth": {
+                    "type": "string"
+                  },
+                  "delivery_type": {
+                    "type": "string"
+                  },
+                  "birth_weight_g": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "gestational_age": {
+                    "type": "string"
+                  },
+                  "perinatal_history": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "social_updates": {
+                "type": "string"
+              },
+              "active_diagnoses": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "maternal_history": {
+                "type": "string"
+              },
+              "discharge_planning": {
+                "type": "string"
+              },
+              "current_clinical_status": {
+                "type": "array",
+                "items": false,
+                "maxItems": 8,
+                "minItems": 8,
+                "prefixItems": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "respiratory_status"
+                    ],
+                    "properties": {
+                      "respiratory_status": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "cardiovascular_status"
+                    ],
+                    "properties": {
+                      "cardiovascular_status": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "nutrition_fluids_status"
+                    ],
+                    "properties": {
+                      "nutrition_fluids_status": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "thermoregulation_status"
+                    ],
+                    "properties": {
+                      "thermoregulation_status": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "infection_medication_status"
+                    ],
+                    "properties": {
+                      "infection_medication_status": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "neurologic_status"
+                    ],
+                    "properties": {
+                      "neurologic_status": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "surgical_status"
+                    ],
+                    "properties": {
+                      "surgical_status": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "rop_status"
+                    ],
+                    "properties": {
+                      "rop_status": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "physician_assessment_plan": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "runtimeConfig": {
+        "kind": "flat_prompt",
+        "config": {
+          "user_template": {
+            "override_body": "You are the NICU Stay Summary child node.\n\nYou must return a full component-tree result object, not a bare business JSON object.\nBecause this is a leaf node, sub_results must be [].\n\nReturn exactly one JSON object with this wrapper shape:\n{\n  \"component_id\": \"use the exact runtime component_id for this node\",\n  \"sub_results\": [],\n  \"output\": {\n    \"status\": \"MET | NOT_MET | MISSING_INFORMATION\",\n    \"stay_soap_note\": {\n      \"birth_history\": {\n        \"date_of_birth\": \"string | Not found.\",\n        \"gestational_age\": \"string | Not found.\",\n        \"birth_weight_g\": \"number | null\",\n        \"delivery_type\": \"string | Not found.\",\n        \"presentation\": \"string | Not found.\",\n        \"apgar_scores\": \"string | Not found.\",\n        \"perinatal_history\": \"string | Not found.\"\n      },\n      \"maternal_history\": \"string | Not found.\",\n      \"active_diagnoses\": [\"string\"],\n      \"physician_assessment_plan\": \"string | Not found.\",\n      \"consultants\": \"string | Not found.\",\n      \"discharge_planning\": \"string | Not found.\",\n      \"social_updates\": \"string | Not found.\",\n      \"current_clinical_status\": [\n        {\"respiratory_status\": \"string | Not found.\"},\n        {\"cardiovascular_status\": \"string | Not found.\"},\n        {\"nutrition_fluids_status\": \"string | Not found.\"},\n        {\"thermoregulation_status\": \"string | Not found.\"},\n        {\"infection_medication_status\": \"string | Not found.\"},\n        {\"neurologic_status\": \"string | Not found.\"},\n        {\"surgical_status\": \"string | Not found.\"},\n        {\"rop_status\": \"string | Not found.\"}\n      ]\n    }\n  },\n  \"reasoning\": \"string\",\n  \"evidence\": []\n}\n\nExtract ONLY the whole-stay NICU summary fields. This includes birth history, maternal history, diagnoses, physician plan, consultants, discharge planning, social updates, and current_clinical_status across the stay. current_clinical_status must be an array of single-key objects in the exact requested order. Do not perform date-by-date extraction here.\nUse the clinical packet/documents as the primary source. Use payload only for context.\nFallbacks:\n- missing scalar text => \"Not found.\"\n- missing active_diagnoses => []\n- missing birth_weight_g => null\n\nSet output.status:\n- MET if the packet supports most requested stay-level fields\n- MISSING_INFORMATION if important stay-level fields are absent or weakly documented\n- NOT_MET only if the packet fundamentally does not support NICU stay extraction\n\nReturn only the wrapped result object.\n\nCritical wrapper rules:\n- component_id must be the exact runtime component_id for this node from the component tree, not placeholder text.\n- For leaf nodes, sub_results must be [].\n- For parent nodes, sub_results must contain exactly the direct child result objects in rendered order.\n- Do not omit status for reviewer-visible nodes.\n- Return only valid JSON for the full wrapped result object.\n\n=== SOAP Citations Rule ===\nCitations must appear only as the final line of each supported narrative string, never inline. Use a newline before Citations: and these exact formats:\n- Single DCN, single page: Citations: DCN RCAP20250703008554 pg 7\n- Single DCN, consecutive pages: Citations: DCN RCAP20250703008554 pg 5-7\n- Single DCN, non-consecutive pages: Citations: DCN RCAP20250703008554 pg 5, 8\n- Multiple DCNs: Citations: DCN RCAP20250703008554 pg 5; DCN FM202509250127000 pg 9\nAlways use the full DCN identifier and repeat the DCN prefix for every document, including after each semicolon. Cite only supporting pages present in the supplied clinical documents; never invent a DCN or page number. Do not cite payload context as clinical evidence. When a value is exactly \"Not found.\", leave it unchanged without a citation.\nApply this rule to the day_soap_note string and every narrative string under stay_soap_note, including birth_history text fields, each active_diagnoses array entry, and the nested strings in current_clinical_status. Keep birth_weight_g a number or null; do not append text to numeric values or change the requested JSON types, nesting, or array order.\nThese trailing citation lines are used downstream to populate daySOAPNoteEvidence alongside daySOAPNote and the losSOAPNote *_evidence fields, including nested birth_history and current_clinical_status subfields and evidence aggregated for containing objects and arrays. Supply the citations in the narrative values; do not add *_evidence or daySOAPNoteEvidence keys to this component's output contract. Component-wrapper evidence is separate and does not replace citations in SOAP narrative values.\n\n\n=== NICU SOAP formatting and temporal accuracy ===\nIn stay_soap_note.birth_history.date_of_birth, use MM/DD/YYYY (e.g., 04/21/2023), with no time or trailing punctuation. If unavailable, return \"Not found.\". In gestational_age, give birth GA and corrected GA as \"#w#d, #w#d (corrected)\" when both can be supported; use exact weeks and days (e.g., \"28w5d, 33w1d (corrected)\"). Calculate corrected GA for the latest documented clinical date only when DOB/birth GA and that clinical date are reliable; never invent or silently substitute chronological age. Determine the latest documented clinical date, not an administrative or requested date. When DOB, exact birth GA in weeks and days, and that clinical date are reliable, compute corrected GA in days: (birth weeks × 7 + birth days) + calendar days elapsed from DOB to that date; convert back to weeks and remaining days. Example: DOB 04/29/2021, birth GA 34w4d, latest clinical date 06/04/2021: 36 elapsed days, so output \"34w4d, 39w5d (corrected)\". If the elapsed days are zero, include the same GA twice with the corrected label. Check these inputs and arithmetic before returning JSON; if any input is missing, inconsistent, or unreliable, output only the supported birth GA and never estimate a missing value. If corrected GA cannot be established, report only birth GA as \"#w#d\" (or \"Not found.\" when unknown); do not invent a corrected value. Before returning stay_soap_note, check birth_history.gestational_age against the documented DOB, exact birth GA, and latest documented clinical date. If all three are reliable, the field must contain both birth and corrected GA in the specified format—even when they are equal (for example, \"29w5d, 29w5d (corrected)\" on the birth date). If an input is missing or conflicting, retain only the supported birth GA. Do not put calculation commentary in this field; keep any required citation on its final line. In apgar_scores, output each documented time as \"# (1m), # (5m), # (10m)\" in that order; omit undocumented times rather than guessing (or \"Not found.\" if none).\nIn narrative text, render inline historical dates as (m/d) without leading zeros (e.g., (4/11)); retain full YYYY-MM-DD date keys under dates and preserve original dates in quoted evidence and source citations. Do not turn dates into ages or shift events across days. Apply formatting to the authored stay/day summaries, not to input documents. Keep numbers, units, respiratory settings, feeding volumes/routes, oxygen needs, weights, medications, events and actual-versus-planned treatments when supported; do not compress away clinically relevant details just to shorten SOAP notes. Do not present a historical treatment as active without current supporting documentation.\nEvery string inside stay_soap_note.current_clinical_status must start with exactly one of [STABLE], [UNSTABLE], or [BORDERLINE] (before any prose; citations, if required, still go on the final line). Judge the status separately for each clinical domain using the latest documented day or last two days, not the worst event in the stay. Describe what is documented NOW/at the latest date first, explicitly distinguishing ongoing, stopped, weaning, or undocumented treatment (especially vasopressors, ventilation, IV medication, and feeding support). Then briefly give dated longitudinal context using (m/d). Choose [STABLE] for documented stability, [UNSTABLE] for documented ongoing significant instability, and [BORDERLINE] for mixed, tenuous, or unclear latest status; do not assert a stable or unstable present state without evidence. For a domain without documentation, use \"[BORDERLINE] Not found.\" rather than fabricating a status. Keep the eight existing clinical-status domains, array order, and SOAP JSON keys unchanged.\n\n=== Final authored SOAP narrative date check ===\nBefore returning JSON, scan every authored SOAP narrative string, including birth/perinatal and maternal history, physician assessment and plan, consultants, social updates, discharge planning, all eight current_clinical_status values, and each dates[*].day_soap_note. Write each standalone inline event date as (m/d) without leading zeros: \"on 6/4\" -> \"on (6/4)\"; \"6/3–6/4\" -> \"(6/3)–(6/4)\"; \"03/21\" -> \"(3/21)\". Do not change birth_history.date_of_birth (MM/DD/YYYY), YYYY-MM-DD date keys, verbatim quotations, citation lines or DCNs, fractions, clinical measurements or ventilator settings such as 27/9, or clinical meaning and event timing. Keep citations as the final line of supported strings. This is a formatting check only, not a reason to change status, decision, bed-level logic, or to add undocumented dates.\n"
+          },
+          "system_template": {
+            "override_body": "# Task\nYou are an expert reasoning engine. Evaluate the supplied component tree against the supplied context and return a recursive JSON result tree.\n\n# Component Tree Format\nEach component contains:\n- a component identifier\n- a label or display name\n- a purpose\n- optional aggregation logic that explains how child results should be combined\n\n# How To Evaluate The Tree\n- Evaluate every child component in the order it appears.\n- A parent component must be evaluated after its children.\n- Every returned node must use the exact `component_id` from the component tree.\n- Do not omit any child component.\n- Each component must produce an `output` object matching that component's expected output contract.\n- Include reasoning and direct evidence for every component when evidence is available.\n\n# Output Format\nReturn a single recursive JSON object and no additional text.\n\nThe root object and every child object must have this shape:\n```json\n{\n  \"component_id\": \"exact component_id from the component tree\",\n  \"sub_results\": [\n    \"direct child component result objects with this same recursive shape, in exact rendered order\"\n  ],\n  \"output\": {\n    \"...\": \"an object matching this component's output contract, generated after considering direct child outputs\"\n  },\n  \"reasoning\": \"an in-depth explanation of how decision were made, citing detailed notes from its children if applicable; follow an applicable instructions as given\",\n  \"evidence\": [\n    {\n      \"file_name\": \"document identifier\",\n      \"page\": \"page number\",\n      \"text\": \"verbatim evidence used for the decision\",\n      \"context\": \"optional local context such as section or date\",\n      \"line_reference\": \"optional line number/range when available, such as '42' or '42-45'\"\n    }\n  ]\n}\n```\n\n`sub_results` must contain exactly the direct children of this component, in the same order they appear in the rendered component tree. Do not move grandchildren up to a parent, do not move children down into a sibling, and do not omit or add nodes. For leaf components, `sub_results` must be an empty array. Generate every node's `sub_results` before generating that node's `output` and `reasoning`. Evidence may be an empty array when no direct evidence is available.\n\nIn every component that has \"show on feedback page\" enabled NEEDS an output of status that returns MET|NOT MET|MISSING INFORMATION. If this output is missing in the output of any of these components, execution will break, this is super mandatory.\n"
+          },
+          "inline_evaluation_body": "Evaluate NICU Stay Summary as the first direct child of NICU SOAP. Return a complete leaf JSON result object with component_id ccff7189-80f7-4a01-8ee7-9f076504e76e, sub_results: [], output containing status and stay_soap_note matching this component's Output Contract, reasoning (string), and evidence (array). Do not place reasoning or evidence inside output. Every result node must be a JSON object with component_id, sub_results, output, reasoning (string), and evidence (array). Put clinical payload only inside output. Every output must contain status as MET, NOT_MET, or MISSING_INFORMATION. Use exact component_id values from the rendered component tree. No placeholders, explanatory strings, or extra entries in sub_results. Return one valid JSON result tree and no surrounding text."
+        }
+      },
+      "showOnFeedbackPage": true,
+      "realization": "boundary",
+      "isReference": false,
+      "inputBindings": [
+        {
+          "targetName": "combined_documents",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "combined_documents",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "tool_results",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "tool_results",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "parser_results",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "parser_results",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "routine_inputs",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "routine_inputs",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "previous_soap_notes",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "previous_soap_notes",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "payload",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "payload",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "metadata",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "metadata",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        }
+      ],
+      "outputCriteriaLinks": null,
+      "children": []
+    },
+    {
+      "componentPlacementId": "945898d7-9123-4e9d-a2fc-a16e89594af6",
+      "componentId": "ca2bf360-4d61-4a6c-8204-ca4504a9d27c",
+      "version": 6,
+      "name": "NICU Daily Extraction",
+      "purpose": "Extract clinically relevant NICU inpatient dates and produce day-level natural-language summaries with anchors, uncertainty, evidence sufficiency, date classification, and highest bed level requested.",
+      "isGlobal": false,
+      "forkedFromComponentId": null,
+      "inputSchema": null,
+      "outputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "dates",
+          "status"
+        ],
+        "properties": {
+          "dates": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "anchors",
+                "uncertain",
+                "day_soap_note",
+                "classification",
+                "classification_reasoning",
+                "highest_bed_level_requested",
+                "sufficient_clinical_evidence",
+                "evidence_sufficiency_reasoning",
+                "highest_bed_level_requested_reasoning"
+              ],
+              "properties": {
+                "anchors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "uncertain": {
+                  "type": "boolean"
+                },
+                "day_soap_note": {
+                  "type": "string"
+                },
+                "classification": {
+                  "type": "string"
+                },
+                "classification_reasoning": {
+                  "type": "string"
+                },
+                "highest_bed_level_requested": {
+                  "type": "string"
+                },
+                "sufficient_clinical_evidence": {
+                  "type": "boolean"
+                },
+                "evidence_sufficiency_reasoning": {
+                  "type": "string"
+                },
+                "highest_bed_level_requested_reasoning": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "status": {
+            "enum": [
+              "MET",
+              "NOT_MET",
+              "MISSING_INFORMATION"
+            ],
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "runtimeConfig": {
+        "kind": "flat_prompt",
+        "config": {
+          "user_template": {
+            "override_body": "You are the NICU Daily Extraction child node.\n\nYou must return a full component-tree result object, not a bare business JSON object.\nBecause this is a leaf node, sub_results must be [].\n\nReturn exactly one JSON object with this wrapper shape:\n{\n  \"component_id\": \"use the exact runtime component_id for this node\",\n  \"sub_results\": [],\n  \"output\": {\n    \"status\": \"MET | NOT_MET | MISSING_INFORMATION\",\n    \"dates\": {\n      \"YYYY-MM-DD\": {\n        \"anchors\": [\"string\"],\n        \"uncertain\": true,\n        \"classification\": \"ER | Observation | Inpatient (admission) | Inpatient (continued stay) | Discharge | Undetermined\",\n        \"classification_reasoning\": \"string\",\n        \"highest_bed_level_requested\": \"Nursery | NICU1 | NICU2 | NICU3 | NICU4 | Unknown.\",\n        \"highest_bed_level_requested_reasoning\": \"string\",\n        \"sufficient_clinical_evidence\": true,\n        \"evidence_sufficiency_reasoning\": \"string\",\n        \"day_soap_note\": \"string | Not found.\"\n      }\n    }\n  },\n  \"reasoning\": \"string\",\n  \"evidence\": []\n}}\n\nExtract ONLY day-level NICU information under output.dates. Do not extract stay_soap_note fields here.\n- Add classification, classification_reasoning, highest_bed_level_requested, and highest_bed_level_requested_reasoning for each date.\n- day_soap_note must be a single natural-language string, not an object. It should concisely summarize, when available: daily weight, oxygenation/respiratory support, ABD events, PO intake, IV fluids, and other relevant daily updates.\n- Write day_soap_note in plain natural language suitable for downstream review. If some elements are missing, summarize the available ones and do not force labeled subfields inside the string.\n- If no meaningful same-day summary can be formed, output exactly \"Not found.\"\n- Exclude purely administrative or financial dates.\n- Exclude future/planned dates unless supported by same-day clinical documentation for actual care.\n- List dates in chronological order and avoid duplicates.\n- Use payload only for context such as LOS windows, not as proof of clinical content.\n\nUse these exact date-classification rules:\n- classification: ER | Observation | Inpatient (admission) | Inpatient (continued stay) | Discharge | Undetermined\n- classification_reasoning should explain the date type and why alternatives were not chosen.\n- Determine the highest_bed_level_requested using the exact allowed values and same-day waterfall logic from the reference date-segmentation policy: Nursery | NICU1 | NICU2 | NICU3 | NICU4 | Unknown.\n- highest_bed_level_requested_reasoning should explain the selected bed level and uncertainty/conflicts when present.\n\nSet output.status:\n- MET if the packet supports strong day-level extraction across relevant dates\n- MISSING_INFORMATION if material day-level content is missing or weak\n- NOT_MET only if the packet fundamentally does not support NICU day extraction\n\nReturn only the wrapped result object.\n\nCritical wrapper rules:\n- component_id must be the exact runtime component_id for this node from the component tree, not placeholder text.\n- For leaf nodes, sub_results must be [].\n- For parent nodes, sub_results must contain exactly the direct child result objects in rendered order.\n- Do not omit status for reviewer-visible nodes.\n- Return only valid JSON for the full wrapped result object.\n\n=== SOAP Citations Rule ===\nCitations must appear only as the final line of each supported narrative string, never inline. Use a newline before Citations: and these exact formats:\n- Single DCN, single page: Citations: DCN RCAP20250703008554 pg 7\n- Single DCN, consecutive pages: Citations: DCN RCAP20250703008554 pg 5-7\n- Single DCN, non-consecutive pages: Citations: DCN RCAP20250703008554 pg 5, 8\n- Multiple DCNs: Citations: DCN RCAP20250703008554 pg 5; DCN FM202509250127000 pg 9\nAlways use the full DCN identifier and repeat the DCN prefix for every document, including after each semicolon. Cite only supporting pages present in the supplied clinical documents; never invent a DCN or page number. Do not cite payload context as clinical evidence. When a value is exactly \"Not found.\", leave it unchanged without a citation.\nApply this rule to the day_soap_note string and every narrative string under stay_soap_note, including birth_history text fields, each active_diagnoses array entry, and the nested strings in current_clinical_status. Keep birth_weight_g a number or null; do not append text to numeric values or change the requested JSON types, nesting, or array order.\nThese trailing citation lines are used downstream to populate daySOAPNoteEvidence alongside daySOAPNote and the losSOAPNote *_evidence fields, including nested birth_history and current_clinical_status subfields and evidence aggregated for containing objects and arrays. Supply the citations in the narrative values; do not add *_evidence or daySOAPNoteEvidence keys to this component's output contract. Component-wrapper evidence is separate and does not replace citations in SOAP narrative values.\n\n\n=== NEONATAL LEVEL-OF-CARE IDENTIFICATION (for highest_bed_level_requested) ===\nFor EACH specific date, evaluate clinical findings, treatments required/rendered, and monitoring. Pick the highest level CLEARLY supported by a qualifying same-day indication; explicitly cite that indication and its same-day timing in highest_bed_level_requested_reasoning. Do not decide from diagnosis codes, nursery/NICU unit designation, physical location, or billing label. Do not carry forward a high level after treatment stops or disease resolves unless an explicitly qualifying post-treatment monitoring period applies. When a higher level is borderline or ambiguous, choose the highest lower level clearly supported; when no level is sufficiently supported, choose Unknown. Do not infer missing flow rates, pressures, doses or active treatments. Use this strict output-label mapping: General/Well-Baby Nursery -> Nursery; Level I Surveillance Special Care Nursery -> NICU1; Level II Neonatal Intensive Care -> NICU2; Level III Neonatal Intensive Care -> NICU3; Level IV Neonatal Intensive Care -> NICU4; insufficient evidence -> Unknown. These are level-of-care codes, NOT the physical unit name; do not emit an unnumbered NICU or Nursery-Special Care when a defined level can be determined.\n- Nursery: physiologically stable routine observation; transitional care in first 8 hours after birth; oral treatment of asymptomatic hypoglycemia; phototherapy without hemolysis; transient warming. Only if no higher qualifying service. IV fluids, IV medication or antibiotic therapy exclude Nursery.\n- NICU1: medically stable surveillance beyond routine care, including phototherapy with hemolysis, qualifying sepsis evaluation without clinical illness, stable IV fluid weaning at <=50 mL/kg/day, nipple feeding >50% of total enteral intake, or qualifying apnea/bradycardia surveillance; no Level II+ treatment intensity.\n- NICU2: intermediate treatment, including nasal cannula <=2 L/min, CPAP <=4 cm H2O, FiO2 <=40%, IV fluids >=50 mL/kg/day, IV medications in a clinically stable infant, IV hypoglycemia treatment, incubator/warmer support, gavage feeding >=50% of enteral intake, qualifying apnea/bradycardia treatment, documented sepsis or qualifying initial sepsis evaluation. Escalate if Level III/IV applies.\n- NICU3: nasal cannula >2 L/min, CPAP >4 cm H2O, FiO2 >40%, qualifying intubation/mechanical ventilation, blood transfusion, chest tube, IV treatment of metabolic instability or seizures, or surgery under general anesthesia; also gestational age <32 weeks OR birth weight <1500 g in the first 24 hours of life. Escalate if Level IV applies.\n- NICU4: ECMO, nitric oxide, high-frequency ventilation AFTER conventional ventilation fails, therapeutic hypothermia, critical medication infusions where interruption risks severe deterioration, qualifying treatment of hemodynamic instability, advanced surgical support, or renal replacement therapy before transition to an automated peritoneal dialysis recycler. Do not assume Level IV from surgery, ventilation, or location alone.\nIf qualifying criteria conflict or a cutoff is exactly on a boundary, use the explicitly documented indication and explain why a higher level is or is not met; Unknown only when even a clearly supported lower level cannot be identified. Do not confuse a lower level selected for insufficient higher-level evidence with proof the infant was physiologically stable.\n\nAll day_soap_note narratives must retain clinically supported numeric details and historical in-line dates should use (m/d). Do not replace measured settings with generic terms. Preserve citation requirements above if present.\n\n=== Final authored SOAP narrative date check ===\nBefore returning JSON, scan every authored SOAP narrative string, including birth/perinatal and maternal history, physician assessment and plan, consultants, social updates, discharge planning, all eight current_clinical_status values, and each dates[*].day_soap_note. Write each standalone inline event date as (m/d) without leading zeros: \"on 6/4\" -> \"on (6/4)\"; \"6/3–6/4\" -> \"(6/3)–(6/4)\"; \"03/21\" -> \"(3/21)\". Do not change birth_history.date_of_birth (MM/DD/YYYY), YYYY-MM-DD date keys, verbatim quotations, citation lines or DCNs, fractions, clinical measurements or ventilator settings such as 27/9, or clinical meaning and event timing. Keep citations as the final line of supported strings. This is a formatting check only, not a reason to change status, decision, bed-level logic, or to add undocumented dates.\n"
+          },
+          "system_template": {
+            "override_body": "# Task\nYou are an expert reasoning engine. Evaluate the supplied component tree against the supplied context and return a recursive JSON result tree.\n\n# Component Tree Format\nEach component contains:\n- a component identifier\n- a label or display name\n- a purpose\n- optional aggregation logic that explains how child results should be combined\n\n# How To Evaluate The Tree\n- Evaluate every child component in the order it appears.\n- A parent component must be evaluated after its children.\n- Every returned node must use the exact `component_id` from the component tree.\n- Do not omit any child component.\n- Each component must produce an `output` object matching that component's expected output contract.\n- Include reasoning and direct evidence for every component when evidence is available.\n\n# Output Format\nReturn a single recursive JSON object and no additional text.\n\nThe root object and every child object must have this shape:\n```json\n{\n  \"component_id\": \"exact component_id from the component tree\",\n  \"sub_results\": [\n    \"direct child component result objects with this same recursive shape, in exact rendered order\"\n  ],\n  \"output\": {\n    \"...\": \"an object matching this component's output contract, generated after considering direct child outputs\"\n  },\n  \"reasoning\": \"an in-depth explanation of how decision were made, citing detailed notes from its children if applicable; follow an applicable instructions as given\",\n  \"evidence\": [\n    {\n      \"file_name\": \"document identifier\",\n      \"page\": \"page number\",\n      \"text\": \"verbatim evidence used for the decision\",\n      \"context\": \"optional local context such as section or date\",\n      \"line_reference\": \"optional line number/range when available, such as '42' or '42-45'\"\n    }\n  ]\n}\n```\n\n`sub_results` must contain exactly the direct children of this component, in the same order they appear in the rendered component tree. Do not move grandchildren up to a parent, do not move children down into a sibling, and do not omit or add nodes. For leaf components, `sub_results` must be an empty array. Generate every node's `sub_results` before generating that node's `output` and `reasoning`. Evidence may be an empty array when no direct evidence is available.\n\nIn every component that has \"show on feedback page\" enabled NEEDS an output of status that returns MET|NOT MET|MISSING INFORMATION. If this output is missing in the output of any of these components, execution will break, this is super mandatory.\n"
+          },
+          "inline_evaluation_body": "Evaluate NICU Daily Extraction as the second direct child of NICU SOAP. Return a complete leaf JSON result object with component_id ca2bf360-4d61-4a6c-8204-ca4504a9d27c, sub_results: [], output containing status and dates matching this component's Output Contract, reasoning (string), and evidence (array). Do not place reasoning or evidence inside output. Every result node must be a JSON object with component_id, sub_results, output, reasoning (string), and evidence (array). Put clinical payload only inside output. Every output must contain status as MET, NOT_MET, or MISSING_INFORMATION. Use exact component_id values from the rendered component tree. No placeholders, explanatory strings, or extra entries in sub_results. Return one valid JSON result tree and no surrounding text."
+        }
+      },
+      "showOnFeedbackPage": true,
+      "realization": "boundary",
+      "isReference": false,
+      "inputBindings": [
+        {
+          "targetName": "combined_documents",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "combined_documents",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "tool_results",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "tool_results",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "parser_results",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "parser_results",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "routine_inputs",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "routine_inputs",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "previous_soap_notes",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "previous_soap_notes",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "payload",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "payload",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        },
+        {
+          "targetName": "metadata",
+          "sourceKind": "host_binding",
+          "hostBindingPath": "metadata",
+          "componentPlacementId": null,
+          "componentOutputName": null,
+          "staticValue": null
+        }
+      ],
+      "outputCriteriaLinks": null,
+      "children": []
+    }
+  ]
+}
