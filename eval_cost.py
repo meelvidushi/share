@@ -55,23 +55,38 @@ class Api:
             sys.exit("401 Unauthorized: LOCAL_TOKEN expired. Refresh it from a logged-in session.")
         return r
 
+    @staticmethod
+    def _json(r):
+        """Parsed JSON body, or None if the response isn't JSON (e.g. the web UI's HTML page)."""
+        if "json" not in (r.headers.get("Content-Type") or "").lower():
+            return None
+        try:
+            return r.json()
+        except ValueError:
+            return None
+
     def get(self, path, **params):
         r = self._req("GET", path, params=params)
-        return r.json() if r.ok else None
+        return self._json(r) if r.ok else None
 
     def post(self, path, body):
         r = self._req("POST", path, data=json.dumps(body))
-        return r.json() if r.ok else None
+        return self._json(r) if r.ok else None
 
     def app(self, method, path, body=None, **params):
         """Eagle app routes; try the usual prefixes once, then remember the one that works."""
-        prefixes = [self.prefix] if self.prefix else ["/api", "/api/eagle", "/api/eaglehomehealth", ""]
+        # Never try the bare host: it serves the web UI, which answers 200 with HTML for any path.
+        prefixes = [self.prefix] if self.prefix else ["/api", "/api/eagle", "/api/eaglehomehealth"]
         for p in prefixes:
             r = self._req(method, f"{p}{path}", params=params or None, data=json.dumps(body) if body else None)
-            if r.ok:
+            data = self._json(r)
+            if r.ok and data is not None:
                 self.prefix = p
-                return r.json()
+                return data
             if r.status_code not in (404, 405):
+                # The route exists under this prefix (e.g. 400 for an id that isn't a result); remember it.
+                if data is not None or r.status_code < 500:
+                    self.prefix = p
                 return None
         return None
 
@@ -220,9 +235,13 @@ def analyze(api, run_id, debug):
     cases, errored, models = [], [], defaultdict(int)
     for res in results:
         name = res.get("example_name") or res.get("example_id")
-        exe, how = resolve_execution(api, res, run_id)
-        calls = [m for st in (steps_for(api, exe) if exe else []) for m in (st.get("llmMetadata") or [])
-                 if isinstance(m, dict) and m.get("usage")]
+        try:
+            exe, how = resolve_execution(api, res, run_id)
+            calls = [m for st in (steps_for(api, exe) if exe else []) for m in (st.get("llmMetadata") or [])
+                     if isinstance(m, dict) and m.get("usage")]
+        except Exception as e:  # one bad case shouldn't stop the whole run
+            errored.append((name, None, f"error: {type(e).__name__}: {e}"))
+            continue
         if not calls:
             errored.append((name, exe, how if exe else "no execution found"))
             continue
